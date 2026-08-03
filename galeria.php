@@ -9,8 +9,8 @@ requireLogin();
 $pdo = db();
 $erro = '';
 $edicao = null;
-$pastaUpload = dirname(__DIR__) . '/euriany/assets/img/galeria';
-$urlPublica = '../euriany/assets/img/galeria/';
+$pastaUpload = dirname(__DIR__) . '/assets/img/galeria';
+$urlPublica = '../assets/img/galeria/';
 
 function slugGaleria(string $titulo): string
 {
@@ -25,7 +25,7 @@ function apagarImagemGaleria(string $caminho): void
         return;
     }
 
-    $arquivo = dirname(__DIR__) . '/euriany/' . ltrim($caminho, '/');
+    $arquivo = dirname(__DIR__) . '/' . ltrim($caminho, '/');
     if (is_file($arquivo)) {
         unlink($arquivo);
     }

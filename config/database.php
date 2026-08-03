@@ -9,10 +9,19 @@ function db(): PDO
         return $connection;
     }
 
+    $host = 'sql301.infinityfree.com';
+$database = 'if0_42568005_euriany';
+$user = 'if0_42568005';
+$password = 'COLE_AQUI_A_SENHA_QUE_VOCE_CRIOU';
+
+    if ($password === false) {
+        $password = '';
+    }
+
     $connection = new PDO(
-        'mysql:host=127.0.0.1;dbname=euriany_admin;charset=utf8mb4',
-        'root',
-        '',
+        "mysql:host={$host};dbname={$database};charset=utf8mb4",
+        $user,
+        $password,
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
